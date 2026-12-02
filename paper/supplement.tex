@@ -25,7 +25,7 @@
 \begin{document}
 \maketitle
 
-\begin{sloppypar}\noindent This companion document archives detailed model-by-model literature comparisons, driver-mode and density-closure checks, altitude-resolved WAM-IPE baseline ratios, numerical spline/step-size convergence diagnostics, and an independent pass-by-pass verification of the broadside ($90\degree$) $170\unit{km}$ threshold-crossing separation reported in the main article (\nolinkurl{waynestark-starlink-thermosphere-orbital-decay}, release \texttt{v1.2.1}). All underlying code and frozen outputs reside in the same repository.\end{sloppypar}
+\begin{sloppypar}\noindent This companion document archives detailed model-by-model literature comparisons, driver-mode and density-closure checks, altitude-resolved WAM-IPE baseline ratios, numerical spline/step-size convergence diagnostics, and an independent pass-by-pass verification of the broadside ($90\degree$) $170\unit{km}$ threshold-crossing separation reported in the main article (\nolinkurl{waynestark-starlink-thermosphere-orbital-decay}, release \texttt{v1.2.2}). All underlying code and frozen outputs reside in the same repository.\end{sloppypar}
 
 \section{Detailed Literature Comparisons}
 \label{sec:supp-lit}
@@ -69,22 +69,23 @@ Halving \texttt{DOP853} maximum step from $60\unit{s}$ to $30\unit{s}$ shifts hi
 \section{Independent Pass-by-Pass Broadside ($90\degree$) $170\unit{km}$ Clearance Audit}
 \label{sec:supp-broadside}
 
-To verify independently that the $\sim78\unit{min}$ earlier $170\unit{km}$ crossing of \texttt{V3-pair} relative to \texttt{V2} at $90\degree$ broadside (observed drivers, NRLMSISE-00) represents a genuine adjacent-pass separation rather than a missed root-finder event on \texttt{V2}, both trajectories were re-integrated and audited pass by pass from the common deployment epoch using continuous dense output and independent Brent root bracketing across maximum steps of $60\unit{s}$, $30\unit{s}$, $10\unit{s}$, and $5\unit{s}$ ($\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-8}$; Table~\ref{tab:supp-broadside}).
+To verify independently that the $\sim78\unit{min}$ earlier $170\unit{km}$ crossing of \texttt{V3-pair} relative to \texttt{V2} at $90\degree$ broadside (observed drivers, NRLMSISE-00) represents a genuine adjacent-pass separation rather than a missed root-finder event on \texttt{V2}, both trajectories were re-integrated and audited pass by pass from the common deployment epoch using continuous dense output and independent Brent root bracketing across maximum steps of $60\unit{s}$, $30\unit{s}$, $10\unit{s}$ ($\mathrm{rtol}=10^{-9}$, $\mathrm{atol}=10^{-6}$), and $5\unit{s}$ ($\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-8}$) via \nolinkurl{scripts/audit_broadside_170km_passes.py}, archiving the machine-readable output in \nolinkurl{evidence/broadside_170km_pass_audit.json} (Table~\ref{tab:supp-broadside}).
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Independent pass-by-pass audit of the critical broadside ($90\degree$, observed drivers, NRLMSISE-00) perigee passes near $170\unit{km}$ geodetic altitude across integrator refinement.}
+\setlength{\tabcolsep}{4.5pt}
+\caption{Independent pass-by-pass audit of the critical broadside ($90\degree$, observed drivers, NRLMSISE-00) perigee passes near $170\unit{km}$ geodetic altitude across integrator refinement (generated directly from \nolinkurl{evidence/broadside_170km_pass_audit.json}).}
 \label{tab:supp-broadside}
 \begin{tabular}{lrrrr}
 \toprule
-integration setting & Pass~16 \texttt{V2} min & Pass~16 \texttt{V3-pair} min & crossing diff. & event-root diff. \\
+integration setting & Pass~16 \texttt{V2} min & Pass~16 \texttt{V3-pair} min & crossing diff. & max root diff. \\
  & $h - 170\unit{km}$ (m) & $h - 170\unit{km}$ (m) & (\texttt{V2}$-$\texttt{V3-pair}, min) & $|t_{\mathrm{indep}} - t_{\mathrm{ev}}|$ (s) \\
 \midrule
-$\Delta t_{\max}=60\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+87.953$ & $-467.654$ & $78.1749$ & $1.75\times10^{-10}$ \\
-$\Delta t_{\max}=30\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+88.817$ & $-467.893$ & $78.1768$ & $1.31\times10^{-10}$ \\
-$\Delta t_{\max}=10\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+88.413$ & $-468.315$ & $78.1771$ & $2.04\times10^{-10}$ \\
-$\Delta t_{\max}=5\unit{s}$, $\mathrm{rtol}=10^{-11}$ & $+88.574$ & $-468.054$ & $78.1769$ & $1.16\times10^{-10}$ \\
+$\Delta t_{\max}=60\unit{s}$, $\mathrm{rtol}/\mathrm{atol}=10^{-9}/10^{-6}$ & $+87.953$ & $-467.654$ & $78.1749$ & $1.75\times10^{-10}$ \\
+$\Delta t_{\max}=30\unit{s}$, $\mathrm{rtol}/\mathrm{atol}=10^{-9}/10^{-6}$ & $+88.817$ & $-467.893$ & $78.1768$ & $1.31\times10^{-10}$ \\
+$\Delta t_{\max}=10\unit{s}$, $\mathrm{rtol}/\mathrm{atol}=10^{-9}/10^{-6}$ & $+88.413$ & $-468.315$ & $78.1770$ & $2.04\times10^{-10}$ \\
+$\Delta t_{\max}=5\unit{s}$, $\mathrm{rtol}/\mathrm{atol}=10^{-11}/10^{-8}$ & $+88.574$ & $-468.054$ & $78.1768$ & $1.16\times10^{-10}$ \\
 \bottomrule
 \end{tabular}
 \end{table}

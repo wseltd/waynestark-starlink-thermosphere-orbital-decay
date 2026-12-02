@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -36,6 +38,28 @@ def test_nrlmsise00_caveat_is_qualified_not_universal_lower_bound() -> None:
     note = " ".join(st.notes)
     assert "not an established universal lower bound" in note
     assert "Treat enhancement as a lower bound" not in note
+
+
+def test_supplement_table_s1_matches_pass_audit_json() -> None:
+    audit = json.loads((REPO / "evidence/broadside_170km_pass_audit.json").read_text(encoding="utf-8"))
+    diag = json.loads((REPO / "evidence/referee_revision_diagnostics.json").read_text(encoding="utf-8"))
+    frozen_90 = diag["paper3"]["broadside_90deg_summary"]
+    frozen_dt_min = (
+        float(frozen_90["orbital_storm_170km_days"]["V2"])
+        - float(frozen_90["orbital_storm_170km_days"]["V3_pair"])
+    ) * 1440.0
+    assert audit["refinement_summary"][0]["crossing_diff_v2_minus_v3_min"] == pytest.approx(frozen_dt_min, abs=1e-5)
+
+    supp_tex = (REPO / "paper/supplement.tex").read_text(encoding="utf-8")
+    tab_m = re.search(r"\\label\{tab:supp-broadside\}.*?\\midrule(.*?)\\bottomrule", supp_tex, re.DOTALL)
+    assert tab_m is not None
+    tex_rows = [ln.strip() for ln in tab_m.group(1).splitlines() if "&" in ln]
+    assert len(tex_rows) == 4
+    for tex_line, rec in zip(tex_rows, audit["refinement_summary"]):
+        cells = [c.strip().rstrip("\\").strip() for c in tex_line.split("&")]
+        assert cells[1] == f"${rec['pass16_v2_clearance_m']:+.3f}$"
+        assert cells[2] == f"${rec['pass16_v3_pair_clearance_m']:+.3f}$"
+        assert cells[3] == f"${rec['crossing_diff_v2_minus_v3_min']:.4f}$"
 
 
 def test_verify_all_claims_passes() -> None:

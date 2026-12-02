@@ -7,6 +7,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -71,7 +72,49 @@ def main() -> int:
     assert abs(float(rows["max_drag_broadside"]["storm_lifetime_penalty_hours"]) - 3.035) < 0.01
     assert abs(float(rows["min_drag_edge_on"]["storm_lifetime_penalty_hours"]) - 29.71) < 0.02
 
-    print(f"[PASS] manifest={checked} files | live_peak={enh_live:.4f}% | Ap=32.0 | Q7=+{q7_pct:.4f}% | 30deg=5.94h | WAM=+49.49%")
+    # 5. Supplementary Material Table S1 reconciliation against evidence/broadside_170km_pass_audit.json
+    #    and frozen 60 s crossings in evidence/referee_revision_diagnostics.json
+    audit = json.loads((REPO / "evidence/broadside_170km_pass_audit.json").read_text(encoding="utf-8"))
+    frozen_90 = diag["paper3"]["broadside_90deg_summary"]
+    frozen_v2_s = float(frozen_90["orbital_storm_170km_days"]["V2"]) * 86400.0
+    frozen_v3_s = float(frozen_90["orbital_storm_170km_days"]["V3_pair"]) * 86400.0
+    row_60 = audit["refinement_summary"][0]
+    assert row_60["max_step_s"] == 60.0 and row_60["rtol"] == 1e-9 and row_60["atol"] == 1e-6
+    assert abs(float(row_60["t170_v2_indep_s"]) - frozen_v2_s) < 1e-5
+    assert abs(float(row_60["t170_v3_pair_indep_s"]) - frozen_v3_s) < 1e-5
+    assert abs(float(row_60["crossing_diff_v2_minus_v3_min"]) - (frozen_v2_s - frozen_v3_s) / 60.0) < 1e-5
+
+    supp_tex = (REPO / "paper/supplement.tex").read_text(encoding="utf-8")
+    tab_m = re.search(
+        r"\\label\{tab:supp-broadside\}.*?\\midrule(.*?)\\bottomrule",
+        supp_tex,
+        re.DOTALL,
+    )
+    assert tab_m is not None, "Table S1 (tab:supp-broadside) not found in paper/supplement.tex"
+    tex_rows = [ln.strip() for ln in tab_m.group(1).splitlines() if "&" in ln]
+    assert len(tex_rows) == len(audit["refinement_summary"]), (
+        f"Table S1 row count mismatch: {len(tex_rows)} vs {len(audit['refinement_summary'])}"
+    )
+    for tex_line, rec in zip(tex_rows, audit["refinement_summary"]):
+        cells = [c.strip().rstrip("\\").strip() for c in tex_line.split("&")]
+        assert len(cells) == 5, f"Unexpected Table S1 row format: {tex_line}"
+        ms_exp = int(round(rec["max_step_s"]))
+        rtol_exp = int(round(math.log10(rec["rtol"])))
+        atol_exp = int(round(math.log10(rec["atol"])))
+        assert f"={ms_exp}\\unit{{s}}" in cells[0]
+        assert f"10^{{{rtol_exp}}}" in cells[0] and f"10^{{{atol_exp}}}" in cells[0]
+        assert cells[1] == f"${rec['pass16_v2_clearance_m']:+.3f}$", f"V2 cell mismatch: {cells[1]}"
+        assert cells[2] == f"${rec['pass16_v3_pair_clearance_m']:+.3f}$", f"V3 cell mismatch: {cells[2]}"
+        assert cells[3] == f"${rec['crossing_diff_v2_minus_v3_min']:.4f}$", f"dt170 cell mismatch: {cells[3]}"
+        ev_val = float(rec["max_abs_indep_minus_ev170_s"])
+        ev_exp = int(math.floor(math.log10(abs(ev_val))))
+        ev_mant = ev_val / (10.0 ** ev_exp)
+        assert cells[4] == f"${ev_mant:.2f}\\times10^{{{ev_exp}}}$", f"event-root cell mismatch: {cells[4]}"
+
+    print(
+        f"[PASS] manifest={checked} files | live_peak={enh_live:.4f}% | Ap=32.0 | Q7=+{q7_pct:.4f}% | "
+        f"30deg=5.94h | WAM=+49.49% | TableS1={len(tex_rows)}/4 verified"
+    )
     print("OVERALL: PASS")
     return 0
 

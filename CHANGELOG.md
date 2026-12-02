@@ -1,7 +1,17 @@
 # Changelog
 
 All notable releases of `waynestark-starlink-thermosphere-orbital-decay` are documented here.
-Prior published releases (`v1.0.0`, `v1.1.0`, `v1.2.0`) remain preserved in git history and tags.
+Prior published releases (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.2.1`) remain preserved in git history and tags.
+
+## v1.2.2 — 2026-12-02
+
+Archived the standalone broadside Pass 16 clearance audit script and freshly executed machine-readable JSON output in the repository, regenerated Supplementary Material Table S1 directly from that JSON, and added automated cell-by-cell Table S1 verification to `verify_all_claims.py` and `tests/test_standalone_paper1.py`.
+
+- **Archived audit script & machine-readable output:** Added `scripts/audit_broadside_170km_passes.py` and executed it live against the SHA-256-verified GFZ/CelesTrak drivers to generate `evidence/broadside_170km_pass_audit.json` (`60 s`, `30 s`, `10 s`, and `5 s` tight DOP853 refinement rows, Pass 0–17 altitude minima at `10 s`, continuous `100 km` diagnostic separation, and sub-microsecond cross-check against `evidence/referee_revision_diagnostics.json`).
+- **Programmatic Table S1 generation (`paper/supplement.tex`, `paper/Starlink_Paper1_Supplementary_Material.pdf`):** Regenerated Table S1 directly from `evidence/broadside_170km_pass_audit.json` (showing explicit `rtol` and `atol` per row and full-precision rounding of `78.1770` and `78.1768 min` for the `10 s` and `5 s` runs).
+- **Automated Table S1 reconciliation (`verify_all_claims.py`, `tests/test_standalone_paper1.py`):** Added automated checks verifying that `evidence/broadside_170km_pass_audit.json` matches `evidence/referee_revision_diagnostics.json` (`paper3.broadside_90deg_summary`) at `60 s` and that every cell of `paper/supplement.tex` Table S1 matches the JSON output.
+- **Unchanged core science & main article:** Zero changes to `src/`, `config/`, historical frozen evidence (`evidence/atmosphere_audit.json`, `evidence/referee_revision_diagnostics.json`, `results/`), `paper/main.tex`, or `paper/Starlink_Paper1_Atmospheric_Response_and_Orbital_Consequences.pdf`.
+- **Metadata & manifest sync:** Bumped `CITATION.cff` to `1.2.2` and updated `MANIFEST.sha256` (`139` files).
 
 ## v1.2.1 — 2026-12-02
 
