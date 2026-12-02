@@ -1,0 +1,94 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[margin=0.9in]{geometry}
+\linespread{1.12}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\emergencystretch=1.5em
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\degree}{\ensuremath{{}^\circ}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplementary Material for:\\[0.25em]\large Atmospheric Model Response and Conditional Orbital Consequences of the February 2022 Starlink Deployment}
+\author{Onur A. W. Aydogan\\\small Waynestark Enterprises Limited}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{sloppypar}\noindent This companion document archives detailed model-by-model literature comparisons, driver-mode and density-closure checks, altitude-resolved WAM-IPE baseline ratios, numerical spline/step-size convergence diagnostics, and an independent pass-by-pass verification of the broadside ($90\degree$) $170\unit{km}$ threshold-crossing separation reported in the main article (\nolinkurl{waynestark-starlink-thermosphere-orbital-decay}, release \texttt{v1.2.0}). All underlying code and frozen outputs reside in the same repository.\end{sloppypar}
+
+\section{Detailed Literature Comparisons}
+\label{sec:supp-lit}
+
+\paragraph{Fang et al.\ (2022).}
+At $210\unit{km}$ at 11:50~UT on 4~February 2022, relative to ten-day-averaged densities from each model at the same universal time, Fang et~al.\ report WAM-IPE density increases of at least $50\,\%$ across most regions and exceeding $100\,\%$ in localised areas, whereas NRLMSISE-00 shows up to $20\,\%$. Across $200$--$400\unit{km}$, their WAM-IPE simulations yield enhancements of $50$--$125\,\%$. Along the orbits of two Starlink satellites, WAM-IPE absolute densities sit roughly $40$--$80\,\%$ above MSIS-00 at perigees and $60$--$100\,\%$ above MSIS-00 at apogees, with larger perigee changes from 4 to 7~February; comparing WAM-IPE, MSIS~v2.0, MSIS-00, and DTM2020 along those orbits gives WAM-IPE highest, MSIS~v2.0 slightly above MSIS-00, and both MSIS models above DTM2020. For storm anomalies not plotted, they report MSIS~v2.0 enhancements up to $50\,\%$ alongside no pronounced enhancement in MSIS-00 or DTM2020, and note that pre-launch Starlink Monte Carlo analyses using MSIS-00 anticipated roughly a $50\,\%$ density increase, near the level required to initiate satellite safehold.
+
+\paragraph{He et al.\ (2023).}
+Against Swarm-A orbit-averaged relative changes near $438\unit{km}$, He et~al.\ find DTM2013, CTIPe, MAGE, and WAM-IPE consistent with the 3~February increase while MSIS~2.0 and SD-WACCMX underestimate it by $\sim50\,\%$. On 4~February, CTIPe lies closest to Swarm-A, DTM2013 and WAM-IPE underestimate relative increase by $\sim30\,\%$, MSIS~2.0 and SD-WACCMX underestimate by $\sim50$--$70\,\%$, and MAGE overestimates by $\sim10\,\%$. On 5~February recovery, DTM2013, MSIS~2.0, WAM-IPE, and SD-WACCMX agree closely with Swarm-A while CTIPe and MAGE overestimate by $\sim30\,\%$; on 6~February WAM-IPE and MAGE underestimate by $\sim20\,\%$. In absolute density against Swarm-A, MSIS~2.0 underestimates during 3--4~February, DTM2013 overestimates on 2 and 5--6~February, MAGE overestimates 4~February by $\sim50\,\%$ in amplitude and $12\unit{h}$ in duration, and WAM-IPE overestimates in both quiet and disturbed intervals. Against GRACE-FO near $505\unit{km}$, CTIPe and MAGE agree best while WAM-IPE underestimates 3--4~February enhancements, with inter-model discrepancies reaching $70\,\%$.
+
+At $200\unit{km}$ (zonal means against 1--2~February references, printed p.~15), He et~al.\ report enhancements up to $\sim30$--$35\,\%$ for DTM2013 (3--4~February), $\sim10$--$15\,\%$ for MSIS~2.0, $\sim20\,\%$ (3~Feb) and $30\,\%$ (4~Feb) for CTIPe, $\sim30\,\%$ (3~Feb, mid/low latitudes) and $40\,\%$ (4~Feb) for MAGE, $\sim10$--$15\,\%$ for WAM-IPE, and $\sim10\,\%$ (4~Feb) for SD-WACCMX. At $300\unit{km}$, global-averaged maxima on 3 and 4~February are $50\,\%/45\,\%$ (DTM2013), $20\,\%/25\,\%$ (MSIS~2.0), $41\,\%/51\,\%$ (CTIPe), $57\,\%/75\,\%$ (MAGE), $40\,\%/40\,\%$ (WAM-IPE), and $15\,\%/23\,\%$ (SD-WACCMX), illustrating that model responses do not partition cleanly by empirical versus physics-based family.
+
+\section{Driver-Mode, Release-Epoch, Density-Closure and Reference-Day Checks}
+\label{sec:supp-drivers}
+
+\begin{itemize}
+\item \textbf{Release-epoch sub-minute window.} Adding $15\unit{min}\ 31\unit{s}$ to an unrounded liftoff within \texttt{2022-02-03T18:13Z} places actual deployment between roughly $1\unit{s}$ and under $60\unit{s}$ after \texttt{18:28:00Z} under readings consistent with both stated minutes (or under $91\unit{s}$ if \texttt{18:28Z} is not treated as an independent constraint), comparable to the $0.01\unit{h}$ ($36\unit{s}$) reporting precision of main-text Table~4. No shifted-epoch facet-resolved paired propagation was executed.
+\item \textbf{MSIS storm-mode vs.\ daily-$Ap$ check.} Direct checks across all 145 window hours and $100$--$338\unit{km}$ confirm exact bit-level invariance of storm-mode ($sw_9 = -1$) MSIS outputs to the first array slot (daily $Ap$). At 2022-02-04 20:00~UTC ($210\unit{km}$), storm-time mode increases density by $+2.53\,\%$ in NRLMSISE-00 and $+2.62\,\%$ in NRLMSIS~2.0/2.1 relative to daily-$Ap$ mode ($Ap = 32.0$).
+\item \textbf{Species-sum vs.\ native density closure.} Replacing CIPM~2007 molar masses ($28.0134$ vs.\ $28$ for $\mathrm{N_2}$) with integer mass numbers shifts $\rho$ by $-2.34\times10^{-2}\,\%$ and unshadowed single-state drag by $-2.29\times10^{-2}\,\%$ (ratio $0.979$), combining with NO inclusion ($+4.61\times10^{-2}\,\%$ of mass at 2022-02-04 14:00~UTC) to leave the $+2.27\times10^{-2}\,\%$ closure gap documented in Companion Paper~III.
+\item \textbf{1~February reference-day $ap$ record.} The eight three-hourly UTC $ap$ values on 1~February 2022 are $6, 6, 3, 3, 5, 3, 2, 18$ (mean $5.75$), confirming that 1~February is not strictly quiet at $ap=4$.
+\end{itemize}
+
+\section{Altitude-Resolved WAM-IPE Ratios, Segment Quadrature and Numerical Verification}
+\label{sec:supp-num}
+
+\paragraph{Altitude-resolved WAM-IPE/MSIS ratios (1~February reference day).}
+Under the same-UTC-hour operator $\Delta_{\mathrm{sh}}$, peak enhancement ratios (WAM-IPE / NRLMSISE-00) across altitude are $2.84$ ($46.02\,\%/16.21\,\%$) at $200\unit{km}$, $3.11$ ($53.49\,\%/17.17\,\%$) at $210\unit{km}$, $3.06$ ($65.80\,\%/21.49\,\%$) at $250\unit{km}$, $3.04$ ($85.76\,\%/28.26\,\%$) at $300\unit{km}$, $2.29$ ($85.19\,\%/37.23\,\%$) at $350\unit{km}$, and $2.15$ ($104.26\,\%/48.58\,\%$) at $400\unit{km}$. Under the whole-day-mean operator $\Delta_{\mathrm{dm}}$ on 1~February, ratios drop to $1.21$, $1.24$, $1.13$, $1.12$, $1.08$, and $1.07$ across $200$--$400\unit{km}$. Over the 133 overlapping window hours at $210\unit{km}$, $\rho_{\mathrm{WAM}}/\rho_{\mathrm{MSISE00}}$ spans $1.26$--$2.16$ (median $1.60$) and $\rho_{\mathrm{WAM}}/\rho_{\mathrm{MSIS2.1}}$ spans $1.33$--$2.26$ (median $1.68$).
+
+\paragraph{Contiguous path-energy segment breakdown.}
+Excluding the two $425\unit{min}$ WAM-IPE gaps (\texttt{2022-02-05 08:58--16:03 UTC} and \texttt{2022-02-07 08:58--16:03 UTC}, 168 excluded points), the three contiguous $5\unit{min}$ segments ($463$, $492$, and $30$ samples) exhibit individual WAM-IPE/NRLMSISE-00 orbital-energy excesses of $+53.78\,\%$, $+43.44\,\%$, and $+41.62\,\%$, summing to $+48.40\,\%$ ($|\Delta E_{\mathrm{orb}}|$) and $+48.38\,\%$ ($E_{\mathrm{diss}}$).
+
+\paragraph{Single-state visibility quadrature check at $30\degree$.}
+At the rounded 2022-02-04 14:00~UTC diagnostic state ($T_\infty = 923.98\unit{K}$, $V_{\mathrm{rel}} = 7495.2\unit{m\,s^{-1}}$), \texttt{V2} ($0.142048\unit{N}$) matches a $128\times128$ midpoint quadrature ($0.142002\unit{N}$) to $0.03194\,\%$ and replaces \texttt{V1}'s $32\degree \to 33\degree$ drop ($0.161037\unit{N} \to 0.141296\unit{N}$) with a smooth rise ($0.149589\unit{N} \to 0.153300\unit{N}$).
+
+\paragraph{Full-vector \texttt{V3-pair} spline validation.}
+Incoming parallel-cavity kinetic moments are tabulated on a 120-point log-$s$ cubic spline over $s \in [0.25, 30.0]$; runtime speed ratios remain strictly within $[1.70, 29.09]$ (zero clamping). On a 101-temperature grid ($550$--$1400\unit{K}$ at $7495.2\unit{m\,s^{-1}}$ and peak-state composition), maximum full-vector relative error against direct adaptive quadrature is $3.95\times10^{-9}$ at $0\degree$ ($1323.5\unit{K}$), $2.67\times10^{-10}$ at $30\degree$ ($1043\unit{K}$), and $2.73\times10^{-11}$ at $90\degree$ ($1323.5\unit{K}$), with $0\degree$ net normal force $-2.10\times10^{-19}\unit{N}$ direct versus $-3.07\times10^{-12}\unit{N}$ from the spline.
+
+\paragraph{Integrator step-size convergence and Knudsen sampling.}
+Halving \texttt{DOP853} maximum step from $60\unit{s}$ to $30\unit{s}$ shifts historical NRLMSIS~2.1 crossing times and storm advances by at most $0.088733\unit{s}$ and $0.089632\unit{s}$ (root residuals $\le 1.863\times10^{-9}\unit{m}$, minimum prior-perigee clearance $314.18\unit{m}$). Across twelve $30\unit{s}$ maximum-step checks covering quiet and storm \texttt{V2} and \texttt{V3-pair} runs at $0\degree$, $30\degree$, and $90\degree$ under NRLMSISE-00, $170\unit{km}$ crossings move by at most $0.234\unit{s}$ ($0.076\unit{s}$ for $90\degree$ \texttt{V2} storm; $0.040\unit{s}$ for $90\degree$ \texttt{V3-pair} storm) and storm advances by at most $0.143\unit{s}$. Accepted dense-output pre-$t_{170}$ Knudsen audits evaluate $4\,291$--$72\,496$ samples per trajectory ($\le 30\unit{s}$ spacing plus solver knots, excluding trial stages and post-$t_{170}$ points).
+
+\section{Independent Pass-by-Pass Broadside ($90\degree$) $170\unit{km}$ Clearance Audit}
+\label{sec:supp-broadside}
+
+To verify independently that the $\sim78\unit{min}$ earlier $170\unit{km}$ crossing of \texttt{V3-pair} relative to \texttt{V2} at $90\degree$ broadside (observed drivers, NRLMSISE-00) represents a genuine adjacent-pass separation rather than a missed root-finder event on \texttt{V2}, both trajectories were re-integrated and audited pass by pass from the common deployment epoch using continuous dense output and independent Brent root bracketing across maximum steps of $60\unit{s}$, $30\unit{s}$, $10\unit{s}$, and $5\unit{s}$ ($\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-8}$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Independent pass-by-pass audit of the critical broadside ($90\degree$, observed drivers, NRLMSISE-00) perigee passes near $170\unit{km}$ geodetic altitude across integrator refinement.}
+\label{tab:supp-broadside}
+\begin{tabular}{lrrrr}
+\toprule
+integration setting & Pass~16 \texttt{V2} min & Pass~16 \texttt{V3-pair} min & crossing diff. & event-root diff. \\
+ & $h - 170\unit{km}$ (m) & $h - 170\unit{km}$ (m) & (\texttt{V2}$-$\texttt{V3-pair}, min) & $|t_{\mathrm{indep}} - t_{\mathrm{ev}}|$ (s) \\
+\midrule
+$\Delta t_{\max}=60\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+88.413$ & $-468.315$ & $78.1770$ & $\le 2.04\times10^{-10}$ \\
+$\Delta t_{\max}=30\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+89.188$ & $-467.554$ & $78.1763$ & $\le 2.04\times10^{-10}$ \\
+$\Delta t_{\max}=10\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+89.247$ & $-467.498$ & $78.1764$ & $\le 2.04\times10^{-10}$ \\
+$\Delta t_{\max}=5\unit{s}$, $\mathrm{rtol}=10^{-11}$ & $+89.277$ & $-467.468$ & $78.1764$ & $\le 2.04\times10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On Pass~16, \texttt{V2} clears $170\unit{km}$ cleanly by $+88.4$ to $+89.3\unit{m}$ (total numerical refinement drift $0.864\unit{m}$, providing a $>100\times$ safety margin), whereas \texttt{V3-pair} dips $467.5$--$468.3\unit{m}$ below $170\unit{km}$ and crosses first. \texttt{V2} then crosses on the immediately following revolution (Pass~17), $78.18\unit{min}$ later, confirming zero missed crossings and numerically resolved adjacent-pass separation.
+
+\end{document}
