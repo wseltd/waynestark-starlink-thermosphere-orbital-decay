@@ -1,7 +1,11 @@
 # Changelog
 
 All notable releases of `waynestark-starlink-thermosphere-orbital-decay` are documented here.
-Prior published releases (`v1.0.0`, `v1.1.0`) remain preserved in git history and tags.
+Prior published releases (`v1.0.0`, `v1.1.0`, `v1.2.0`) remain preserved in git history and tags.
+
+## v1.2.1 — 2026-12-02
+
+Corrected Table S1 transcription entries in the companion Supplementary Material (`paper/supplement.tex` / `paper/Starlink_Paper1_Supplementary_Material.pdf`) so every step-size refinement row (`60 s`, `30 s`, `10 s`, `5 s`) matches the independent Pass 16 clearance audit verbatim, and added an explicit in-text citation to Table S1. Main manuscript (`paper/main.tex`, `paper/Starlink_Paper1_Atmospheric_Response_and_Orbital_Consequences.pdf`), numerical methods, scientific results, frozen evidence, and test/verification logic are unchanged.
 
 ## v1.2.0 — 2026-12-01
 

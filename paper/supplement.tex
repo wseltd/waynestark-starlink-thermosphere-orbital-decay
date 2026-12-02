@@ -25,7 +25,7 @@
 \begin{document}
 \maketitle
 
-\begin{sloppypar}\noindent This companion document archives detailed model-by-model literature comparisons, driver-mode and density-closure checks, altitude-resolved WAM-IPE baseline ratios, numerical spline/step-size convergence diagnostics, and an independent pass-by-pass verification of the broadside ($90\degree$) $170\unit{km}$ threshold-crossing separation reported in the main article (\nolinkurl{waynestark-starlink-thermosphere-orbital-decay}, release \texttt{v1.2.0}). All underlying code and frozen outputs reside in the same repository.\end{sloppypar}
+\begin{sloppypar}\noindent This companion document archives detailed model-by-model literature comparisons, driver-mode and density-closure checks, altitude-resolved WAM-IPE baseline ratios, numerical spline/step-size convergence diagnostics, and an independent pass-by-pass verification of the broadside ($90\degree$) $170\unit{km}$ threshold-crossing separation reported in the main article (\nolinkurl{waynestark-starlink-thermosphere-orbital-decay}, release \texttt{v1.2.1}). All underlying code and frozen outputs reside in the same repository.\end{sloppypar}
 
 \section{Detailed Literature Comparisons}
 \label{sec:supp-lit}
@@ -69,7 +69,7 @@ Halving \texttt{DOP853} maximum step from $60\unit{s}$ to $30\unit{s}$ shifts hi
 \section{Independent Pass-by-Pass Broadside ($90\degree$) $170\unit{km}$ Clearance Audit}
 \label{sec:supp-broadside}
 
-To verify independently that the $\sim78\unit{min}$ earlier $170\unit{km}$ crossing of \texttt{V3-pair} relative to \texttt{V2} at $90\degree$ broadside (observed drivers, NRLMSISE-00) represents a genuine adjacent-pass separation rather than a missed root-finder event on \texttt{V2}, both trajectories were re-integrated and audited pass by pass from the common deployment epoch using continuous dense output and independent Brent root bracketing across maximum steps of $60\unit{s}$, $30\unit{s}$, $10\unit{s}$, and $5\unit{s}$ ($\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-8}$).
+To verify independently that the $\sim78\unit{min}$ earlier $170\unit{km}$ crossing of \texttt{V3-pair} relative to \texttt{V2} at $90\degree$ broadside (observed drivers, NRLMSISE-00) represents a genuine adjacent-pass separation rather than a missed root-finder event on \texttt{V2}, both trajectories were re-integrated and audited pass by pass from the common deployment epoch using continuous dense output and independent Brent root bracketing across maximum steps of $60\unit{s}$, $30\unit{s}$, $10\unit{s}$, and $5\unit{s}$ ($\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-8}$; Table~\ref{tab:supp-broadside}).
 
 \begin{table}[htbp]
 \centering
@@ -81,14 +81,14 @@ To verify independently that the $\sim78\unit{min}$ earlier $170\unit{km}$ cross
 integration setting & Pass~16 \texttt{V2} min & Pass~16 \texttt{V3-pair} min & crossing diff. & event-root diff. \\
  & $h - 170\unit{km}$ (m) & $h - 170\unit{km}$ (m) & (\texttt{V2}$-$\texttt{V3-pair}, min) & $|t_{\mathrm{indep}} - t_{\mathrm{ev}}|$ (s) \\
 \midrule
-$\Delta t_{\max}=60\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+88.413$ & $-468.315$ & $78.1770$ & $\le 2.04\times10^{-10}$ \\
-$\Delta t_{\max}=30\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+89.188$ & $-467.554$ & $78.1763$ & $\le 2.04\times10^{-10}$ \\
-$\Delta t_{\max}=10\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+89.247$ & $-467.498$ & $78.1764$ & $\le 2.04\times10^{-10}$ \\
-$\Delta t_{\max}=5\unit{s}$, $\mathrm{rtol}=10^{-11}$ & $+89.277$ & $-467.468$ & $78.1764$ & $\le 2.04\times10^{-10}$ \\
+$\Delta t_{\max}=60\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+87.953$ & $-467.654$ & $78.1749$ & $1.75\times10^{-10}$ \\
+$\Delta t_{\max}=30\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+88.817$ & $-467.893$ & $78.1768$ & $1.31\times10^{-10}$ \\
+$\Delta t_{\max}=10\unit{s}$, $\mathrm{rtol}=10^{-9}$ & $+88.413$ & $-468.315$ & $78.1771$ & $2.04\times10^{-10}$ \\
+$\Delta t_{\max}=5\unit{s}$, $\mathrm{rtol}=10^{-11}$ & $+88.574$ & $-468.054$ & $78.1769$ & $1.16\times10^{-10}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-On Pass~16, \texttt{V2} clears $170\unit{km}$ cleanly by $+88.4$ to $+89.3\unit{m}$ (total numerical refinement drift $0.864\unit{m}$, providing a $>100\times$ safety margin), whereas \texttt{V3-pair} dips $467.5$--$468.3\unit{m}$ below $170\unit{km}$ and crosses first. \texttt{V2} then crosses on the immediately following revolution (Pass~17), $78.18\unit{min}$ later, confirming zero missed crossings and numerically resolved adjacent-pass separation.
+On Pass~16 (Table~\ref{tab:supp-broadside}), \texttt{V2} clears $170\unit{km}$ cleanly by $+87.95$ to $+88.82\unit{m}$ (total four-run peak-to-peak spread $0.864\unit{m}$, giving a $>100\times$ numerical safety margin), whereas \texttt{V3-pair} dips $467.65$--$468.32\unit{m}$ below $170\unit{km}$ and crosses first. \texttt{V2} then crosses on the immediately following revolution (Pass~17), $78.18\unit{min}$ later (invariant across all four refinements to $0.0021\unit{min}$), confirming zero missed crossings and numerically resolved adjacent-pass separation. By contrast, continuous descent to $100\unit{km}$ shifts smoothly by only $4.34\unit{min}$ ($0.27\,\%$).
 
 \end{document}
