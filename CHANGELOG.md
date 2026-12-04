@@ -1,7 +1,14 @@
 # Changelog
 
 All notable releases of `waynestark-starlink-thermosphere-orbital-decay` are documented here.
-Prior published releases (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.2.1`) remain preserved in git history and tags.
+Prior published releases (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.2.1`, `v1.2.2`) remain preserved in git history and tags.
+
+## v1.2.3 — 2026-12-04
+
+Surgical wording clarification in the Paper I Abstract and Introduction acknowledging that selected post-launch position tracks and onboard drag estimates were released with Fang et al. (2022), while clarifying that those files do not provide the complete fleet-wide release states, attitude histories, and thruster manoeuvre records needed to reconstruct individual losses. Numerical methods, equations, tables, figures, captions, companion Supplementary Material, frozen evidence, and tests are unchanged.
+
+- **Wording clarification (`paper/main.tex` Abstract & §1):** Replaced *"without flight telemetry"* with *"without complete flight and manoeuvre histories"* in the Abstract and revised the §1 statement so it does not imply an absence of public onboard drag data, while retaining the exact scope limitation on complete release states, attitude histories, and thruster manoeuvre records.
+- **Metadata & manifest sync:** Recompiled `paper/Starlink_Paper1_Atmospheric_Response_and_Orbital_Consequences.pdf` (9 pages), bumped `CITATION.cff` and the §7 availability release tag to `1.2.3`, and refreshed `MANIFEST.sha256` (`139` files).
 
 ## v1.2.2 — 2026-12-02
 
